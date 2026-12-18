@@ -34,8 +34,13 @@ export function FinanceProvider({ children }) {
       prev.filter((transaction) => transaction.id !== id),
     );
   }
+  function addTransaction(newTransaction) {
+    setTransactions((prev) => [...prev, { ...newTransaction, id: Date.now() }]);
+  }
   return (
-    <FinanceContext.Provider value={{ transactions, deleteTransaction }}>
+    <FinanceContext.Provider
+      value={{ transactions, deleteTransaction, addTransaction }}
+    >
       {children}
     </FinanceContext.Provider>
   );
