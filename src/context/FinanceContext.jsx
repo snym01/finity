@@ -29,8 +29,13 @@ export function FinanceProvider({ children }) {
       note: "lunch",
     },
   ]);
+  function deleteTransaction(id) {
+    setTransactions((prev) =>
+      prev.filter((transaction) => transaction.id !== id),
+    );
+  }
   return (
-    <FinanceContext.Provider value={{ transactions }}>
+    <FinanceContext.Provider value={{ transactions, deleteTransaction }}>
       {children}
     </FinanceContext.Provider>
   );
