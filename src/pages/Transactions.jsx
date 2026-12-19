@@ -9,6 +9,27 @@ function Transactions() {
   const [type, setType] = useState("expense");
   const { transactions, deleteTransaction, addTransaction } = useFinance();
 
+  function handleAddTransaction() {
+    const newTransaction = {
+      note: note,
+      amount: Number(amount),
+      category: category.trim(),
+      date: date,
+      type: type,
+    };
+
+    if (newTransaction.amount === 0 || category.trim() === "") {
+      return;
+    }
+
+    addTransaction(newTransaction);
+
+    setAmount("");
+    setNote("");
+    setCategory("");
+    setDate("");
+    setType("expense");
+  }
   return (
     <>
       <h1>Transactions</h1>
@@ -43,22 +64,10 @@ function Transactions() {
         value={date}
         onChange={(e) => setDate(e.target.value)}
       />
+      <button onClick={handleAddTransaction}>Add</button>
 
       <h3>Total:{transactions.length}</h3>
 
-      <button
-        onClick={() =>
-          addTransaction({
-            type: "income",
-            amount: 1500,
-            category: "returns",
-            date: "2026-12-15",
-            note: "income",
-          })
-        }
-      >
-        test
-      </button>
       {transactions.map((transaction) => (
         <p key={transaction.id}>
           <button onClick={() => deleteTransaction(transaction.id)}>
