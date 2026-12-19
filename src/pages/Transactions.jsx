@@ -1,11 +1,15 @@
 import { useFinance } from "../context/FinanceContext";
 import { useState } from "react";
 
+function dateToday() {
+  return new Date().toLocaleDateString("en-CA");
+}
+
 function Transactions() {
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(dateToday);
   const [type, setType] = useState("expense");
   const { transactions, deleteTransaction, addTransaction } = useFinance();
 
@@ -18,7 +22,11 @@ function Transactions() {
       type: type,
     };
 
-    if (newTransaction.amount === 0 || category.trim() === "") {
+    if (
+      newTransaction.amount === 0 ||
+      newTransaction.category() === "" ||
+      newTransaction.date === ""
+    ) {
       return;
     }
 
@@ -27,7 +35,7 @@ function Transactions() {
     setAmount("");
     setNote("");
     setCategory("");
-    setDate("");
+    setDate(dateToday());
     setType("expense");
   }
   return (
